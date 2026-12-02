@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, PLATFORM_ID } from '@angular/core';
+import { inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Observable } from 'rxjs';
 import { UserLoginResponse, UserLoginsDto, VerifyOtpDto, VerifyOtpResponse } from '../data/eventsDTO.dto';
@@ -12,7 +12,7 @@ import { UpdatePasswordDto, VerifyEmailResponse } from '../data/auth.dto';
 export class Auth {
   baseUrl = environment.baseUrl;
   private readonly platformId = inject(PLATFORM_ID);
-
+ activeEmail=signal('');
   constructor(private readonly http: HttpClient) {}
 
   login(payload: UserLoginsDto): Observable<UserLoginResponse> {

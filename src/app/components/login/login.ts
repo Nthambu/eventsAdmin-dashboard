@@ -92,6 +92,6 @@ this.authService.login(payload).subscribe({
     })
   }
   onForgotPassword():void{
-   this.router.navigate(['/reset-password']);
+   this.router.navigate(['/forgot-password']);
   }
 }

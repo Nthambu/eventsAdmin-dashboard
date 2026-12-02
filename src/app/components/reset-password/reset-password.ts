@@ -1,8 +1,8 @@
-import { Component, OnInit, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, signal, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ReactFooterWrapperComponent } from '../../shared/react-div/react-div-wrapper.component';
 import { ToastrService } from 'ngx-toastr';
-import { Router } from '@angular/router';
+import {Router } from '@angular/router';
 import { UpdatePasswordDto } from '../../data/auth.dto';
 import { Auth } from '../../services/auth';
 
@@ -17,14 +17,15 @@ export class ResetPassword implements OnInit {
   forgotPasswordForm!: FormGroup;
   otpSent = signal(false);
   private emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  constructor(private readonly fb: FormBuilder, private toastService: ToastrService, private router: Router, private authService: Auth) {
 
-  constructor(private readonly fb: FormBuilder, private toastService: ToastrService, private router: Router, private authService: Auth) {}
+  }
 ngOnInit(){
   this.initializeForm();
 }
 initializeForm(){
   this.forgotPasswordForm=this.fb.group({
-    email:['',[Validators.required,Validators.pattern(this.emailPattern)]],
+    email:[this.authService.activeEmail(),[Validators.required,Validators.pattern(this.emailPattern)]],
     newPassword:['',Validators.required],
     confirmPassword:['',Validators.required],
     otp:['',Validators.required],

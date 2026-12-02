@@ -25,7 +25,9 @@ interface EventForm {
   state: string;
   facebook_url: string;
   image_url: string;
-  active: boolean;
+  location:string;
+  shareurl:string;
+  host:string;
   ticket_types: TicketTier[];
 }
 
@@ -56,7 +58,9 @@ export class Dashboard implements OnInit {
       state: '',
       facebook_url: '',
       image_url: '',
-      active: true,
+      shareurl:'',
+      location:'',
+      host:'',
       ticket_types: [{ name: 'General Admission', price: null, available: null, description: '' }],
     };
   }
@@ -143,10 +147,12 @@ export class Dashboard implements OnInit {
       next: (res) => {
         this.events = res;
         this.loading = false;
+          this.isSaving = false;
       },
       error: (err) => {
         this.loading = false;
         this.toastService.error(err.error?.message || 'Failed to load events');
+          this.isSaving = false;
       },
     });
   }
@@ -160,8 +166,9 @@ export class Dashboard implements OnInit {
   }
 
   closeCreateModal(): void {
-    this.isCreateModalOpen = false;
-    this.resetPoster();
+    this.isSaving = false;
+    // this.isCreateModalOpen = false;
+    // this.resetPoster();
   }
 
   saveEvent(): void {
@@ -176,10 +183,11 @@ export class Dashboard implements OnInit {
     this.isSaving = true;
     this.eventsService.createEvent(this.eventForm).subscribe({
       next: () => {
+         this.isSaving = false;
         this.toastService.success('Event created successfully');
         this.closeCreateModal();
         this.fetchEvents();
-        this.isSaving = false;
+       
       },
       error: (err) => {
         this.toastService.error(err.error?.message || 'Failed to create event');
@@ -201,7 +209,9 @@ export class Dashboard implements OnInit {
       state: event.state,
       facebook_url: event.facebook_url,
       image_url: event.image_url,
-      active: event.active,
+      location:event.location,
+      shareurl:event.shareurl,
+      host:event.host,
       ticket_types: event.ticket_types.map((t) => ({
         name: t.name,
         price: t.price,

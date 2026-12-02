@@ -9,9 +9,12 @@ export interface EventDto {
   ticket_types: TicketTypeDto[];
   facebook_url: string;
   image_url: string;
-  active: boolean;
+  active?: boolean;
   created_at: string;
   updated_at: string;
+  location:string;
+  shareurl:string;
+  host:string;
 }
 
 export interface TicketTypeDto {

@@ -281,16 +281,30 @@
         <input type="text" class="field-input" placeholder="e.g. Kenya" [(ngModel)]="eventForm.state" />
       </div>
     </div>
-
+ <div class="field-grid-row">
+  <div class="form-field-group">
+        <label for="shareUrl" class="field-label">Share_url</label>
+        <input type="text" class="field-input" id="shareUrl" placeholder="https://madfuns/checkout" [(ngModel)]="eventForm.shareurl" />
+      </div>
     <div class="form-field-group">
-      <label class="field-label">Facebook Event URL</label>
-      <input type="url" class="field-input" placeholder="https://facebook.com/events/..." [(ngModel)]="eventForm.facebook_url" />
+      <label for="facebookUrl"cclass="field-label">Facebook event Url</label>
+      <input  id="facebookUrl" type="url" class="field-input" placeholder="https://facebook.com/events/..." [(ngModel)]="eventForm.facebook_url" />
     </div>
-
+</div>
+<div class="field-grid-row">
+<div class="form-field-group">
+        <label for="host" class="field-label">Host</label>
+        <input type="text" class="field-input" id="host" placeholder="e.g. Flawless by Lydia" [(ngModel)]="eventForm.host" />
+      </div>
+    <div class="form-field-group">
+      <label for="location" class="field-label">Location</label>
+      <input id="location" type="text" class="field-input" placeholder="Nairobi city hall" [(ngModel)]="eventForm.location" />
+    </div>
+</div>
     <!-- Poster upload -->
     <div class="form-field-group">
-      <label class="field-label">Event Poster</label>
-      <input #posterInput type="file" accept="image/*" style="display:none" (change)="onPosterSelected($event)" />
+      <label for="poster" class="field-label">Event Poster</label>
+      <input id="poster" #posterInput type="file" accept="image/*" style="display:none" (change)="onPosterSelected($event)" />
 
       @if (posterPreview) {
         <div style="position:relative;display:inline-block;width:100%">
